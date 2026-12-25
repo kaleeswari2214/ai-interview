@@ -3,6 +3,11 @@
   "version": "1.0.0",
   "private": true,
   "description": "Root package manifest for Vercel Serverless API + React frontend",
+  "scripts": {
+    "dev": "node start-dev.js",
+    "start": "node backend/server.js",
+    "build": "npm --prefix frontend run build"
+  },
   "dependencies": {
     "bcryptjs": "^3.0.2",
     "cors": "^2.8.5",
