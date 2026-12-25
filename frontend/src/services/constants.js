@@ -92,6 +92,9 @@ export function getReadinessBadgeClass(level) {
 }
 
 export function getErrorMessage(error, fallback = 'Something went wrong. Please try again.') {
+  if (error?.response?.status === 405) {
+    return 'Backend API is not connected on this deployment. Check /api route and Vercel environment variables.';
+  }
   return (
     error?.response?.data?.message ||
     error?.response?.data?.error ||
