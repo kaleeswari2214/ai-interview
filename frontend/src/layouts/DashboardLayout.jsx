@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { useTheme } from '../context/ThemeContext';
 import { useToast } from '../context/ToastContext';
+import { isDemoModeActive } from '../services/demoStore';
 
 export default function DashboardLayout() {
   const { user, isAdmin, logout } = useAuth();
@@ -138,6 +139,15 @@ export default function DashboardLayout() {
             <span className="small iq-muted d-none d-sm-inline">
               AI-powered interview practice &amp; analytics
             </span>
+            {isDemoModeActive() && (
+              <span
+                className="badge iq-badge-warning rounded-pill px-2 py-1 fw-semibold"
+                title="Cloud MySQL is not connected on this deployment; data is saved locally in this browser."
+              >
+                <i className="bi bi-info-circle me-1" />
+                Browser Preview Mode
+              </span>
+            )}
           </div>
 
           <div className="d-flex align-items-center gap-2">
